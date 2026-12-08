@@ -113,6 +113,7 @@ pub fn apply_ai_denoise<'a>(
     base: &'a DynamicImage,
     path: &str,
     adjustments: &serde_json::Value,
+    steady: bool,
 ) -> Cow<'a, DynamicImage> {
     if !is_enabled(adjustments) {
         return Cow::Borrowed(base);
@@ -124,7 +125,6 @@ pub fn apply_ai_denoise<'a>(
     }
 
     let method = DenoiseMethod::from_adjustments(adjustments);
-    let steady = shake_reduction::is_enabled(adjustments);
     let Some(entry) = full_strength(path, method, steady) else {
         return Cow::Borrowed(base);
     };
